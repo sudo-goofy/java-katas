@@ -52,10 +52,11 @@ nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset
 .button:hover { background: #33312c; }
 .button.primary { color: var(--ink); background: var(--accent); box-shadow: 4px 4px 0 var(--ink); }
 .button.primary:hover { background: #ff8068; }
-.method-strip { background: var(--accent); border-block: 1px solid var(--ink); }
+.method-strip { background: var(--accent); border-block: 1px solid var(--ink); scroll-margin-top: 1rem; }
 .method-inner { display: grid; grid-template-columns: .9fr 1fr 1fr; }
 .method-inner > * { padding-block: 1.8rem; }
 .method-inner h2 { font-size: clamp(1.55rem, 3vw, 2.65rem); padding-right: 1rem; }
+.method-intro p { margin-top: .5rem; padding-right: 1rem; }
 .method-inner a { border-left: 1px solid var(--ink); padding-inline: clamp(1rem, 3vw, 2.25rem); text-decoration: none; }
 .method-inner a:hover { background: #ff8068; }
 .method-inner a span, .method-inner a strong { display: block; }
@@ -143,8 +144,7 @@ pre.formula { white-space: pre-wrap; overflow-wrap: anywhere; margin: 1rem 0 0; 
   .hero h1 { font-size: clamp(3.65rem, 13vw, 5.75rem); margin-bottom: 1.2rem; }
   .hero-art { justify-self: center; width: min(92%, 29rem); margin-top: .1rem; }
   .method-inner { grid-template-columns: 1fr 1fr; }
-  .method-inner h2 { grid-column: 1 / -1; padding-block: 1rem .75rem; }
-  .method-inner h2 br { display: none; }
+  .method-intro { grid-column: 1 / -1; padding-block: 1rem .75rem; }
   .method-inner a { padding: .7rem .55rem .95rem 0; border-top: 1px solid var(--ink); border-left: 0; }
   .method-inner a:last-child { padding-left: .7rem; border-left: 1px solid var(--ink); }
   .chapter { padding-block: 2.35rem; }
