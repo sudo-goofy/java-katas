@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ein interaktives Adventsrätsel. Entschlüssle Vigenères Weihnachtswunsch mit zwei Java-Methoden.">
+  <title>Vigenères Weihnachtswunsch · Java-Arbeitsblatt</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="workshop.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#aufgabe">Zur Aufgabe springen</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="#start"><span aria-hidden="true">✳</span> Nordpol <b>IT</b></a>
+      <nav aria-label="Seitennavigation">
+        <a href="#aufgabe">Aufgabe</a>
+        <a href="#java">Startcode</a>
+        <a class="nav-print" href="Vigeneres-Weihnachtswunsch.pdf" download>Arbeitsblatt als PDF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="start">
+    <section class="hero shell" aria-labelledby="titel">
+      <div class="hero-copy">
+        <p class="label">Vigenère-Chiffre in Java</p>
+        <h1 id="titel">Vigenères<br>Wunsch<span>.</span></h1>
+        <p class="lead">Kurz vor Feierabend bekommt der Weihnachtsmann eine Nachricht von Vigenère, seinem kleinen Spion am Nordpol.</p>
+        <blockquote>„Mein Weihnachtswunsch. Ist dringend. Bitte mach kein Ticket draus.“</blockquote>
+        <p>Der Wunsch ist verschlüsselt. Das Codewort steht dabei. Der Weihnachtsmann hält dir sein Handy hin. „Kannst du mal?“</p>
+        <a class="button primary" href="#aufgabe">Aufgabe öffnen</a>
+      </div>
+      <figure class="hero-art">
+        <img src="weihnachtsmann.webp" alt="Schwarz gezeichneter Weihnachtsmann am Schreibtisch. Er hält sein Handy mit ausgestrecktem Arm vor sich." width="960" height="640">
+      </figure>
+    </section>
+
+    <section class="method-strip">
+      <div class="shell method-inner">
+        <h2>Zwei Methoden,<br>ein Wunsch.</h2>
+        <a href="#aufgabe"><strong>Teil 1</strong><span>Die erste Methode entschlüsselt einen Buchstaben.</span></a>
+        <a href="#nachricht"><strong>Teil 2</strong><span>Die zweite ruft die erste sechsmal auf. Sie setzt den Wunsch zusammen.</span></a>
+      </div>
+    </section>
+
+    <div class="shell workbook">
+      <section id="aufgabe" class="chapter" aria-labelledby="buchstabe">
+        <header class="chapter-title"><span class="tab">Teil 1</span><h2 id="buchstabe">Ein Buchstabe</h2></header>
+        <div class="lesson-grid">
+          <div class="lesson-text">
+            <code class="signature">static char entschluessleBuchstabe(char geheim, char schluessel)</code>
+            <ol>
+              <li><strong>Wandle beide Buchstaben in Zahlen um.</strong> A ist 0, B ist 1 und Z ist 25. Mit <code>geheim - 'A'</code> bekommst du <code>geheimPosition</code>. Rechne <code>schluesselPosition</code> genauso aus.</li>
+              <li><strong>Zieh die Schlüsselposition ab.</strong> Addiere 26, damit die Zahl mindestens 0 ist. <code>% 26</code> gibt den Rest bei der Teilung durch 26. Der Rest liegt zwischen 0 und 25.</li>
+              <li><strong>Gib einen Buchstaben zurück.</strong> Dazu nutzt du <code>(char) ('A' + position)</code> und <code>return</code>.</li>
+            </ol>
+            <pre class="formula"><code>int position = (geheimPosition - schluesselPosition + 26) % 26;</code></pre>
+          </div>
+          <div class="lab" aria-labelledby="labor">
+            <div class="lab-top"><h3 id="labor">Buchstabenlabor</h3><span aria-hidden="true">✳</span></div>
+            <p>Wähle zwei Buchstaben. Schau dir die Rechnung an.</p>
+            <div class="selects">
+              <label>Geheimtext<select id="secret" aria-label="Geheimer Buchstabe"></select></label>
+              <span class="minus" aria-hidden="true">−</span>
+              <label>Codewort<select id="key" aria-label="Schlüsselbuchstabe"></select></label>
+              <span class="minus" aria-hidden="true">=</span>
+              <div class="result"><span>Klartext</span><output id="letter" for="secret key" aria-live="polite">Y</output></div>
+            </div>
+            <p class="calculation" id="calculation">(1 − 3 + 26) % 26 = 24</p>
+            <p class="lab-note" id="wrap-text">1 − 3 ergibt −2. Mit +26 kommst du auf 24. Dort steht Y.</p>
+            <div class="presets"><button type="button" data-preset="XE">Beispiel X / E</button><button type="button" data-preset="BD">Beispiel B / D</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="nachricht" class="chapter" aria-labelledby="ganzer-wunsch">
+        <header class="chapter-title"><span class="tab">Teil 2</span><h2 id="ganzer-wunsch">Der ganze Wunsch</h2></header>
+        <p class="intro">Der Geheimtext hat <strong>sechs</strong> Buchstaben. Das Codewort hat <strong>drei</strong>. Erlaubt sind Großbuchstaben von A bis Z. Nach dem dritten Buchstaben fängst du im Codewort wieder bei Index 0 an.</p>
+        <div class="sequence">
+          <div class="sequence-head"><h3>Beispiel mit XQUOML und EIS</h3><p>Wähle eine Stelle. Darunter siehst du den Java-Aufruf.</p></div>
+          <div class="table-wrap">
+            <table class="sequence-table">
+              <tbody>
+                <tr><th scope="row">Stelle im Geheimtext</th><td><button type="button" data-step="0" aria-pressed="true" aria-label="Stelle 0">0</button></td><td><button type="button" data-step="1" aria-pressed="false" aria-label="Stelle 1">1</button></td><td><button type="button" data-step="2" aria-pressed="false" aria-label="Stelle 2">2</button></td><td><button type="button" data-step="3" aria-pressed="false" aria-label="Stelle 3">3</button></td><td><button type="button" data-step="4" aria-pressed="false" aria-label="Stelle 4">4</button></td><td><button type="button" data-step="5" aria-pressed="false" aria-label="Stelle 5">5</button></td></tr>
+                <tr><th scope="row">Geheimtext</th><td>X</td><td>Q</td><td>U</td><td>O</td><td>M</td><td>L</td></tr>
+                <tr><th scope="row">Stelle im Codewort</th><td>0</td><td>1</td><td>2</td><td>0</td><td>1</td><td>2</td></tr>
+                <tr><th scope="row">Schlüsselbuchstabe</th><td>E</td><td>I</td><td>S</td><td>E</td><td>I</td><td>S</td></tr>
+                <tr class="plain-row"><th scope="row">Klartext</th><td>T</td><td>I</td><td>C</td><td>K</td><td>E</td><td>T</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="step-code" aria-live="polite"><code id="step-call">entschluessleBuchstabe(geheimtext.charAt(0), codewort.charAt(0))</code> <strong id="step-result">ergibt 'T'</strong></p>
+        </div>
+        <p class="intro">Ergänze die fünf fehlenden Aufrufe in <code>entschluessleNachricht</code>. Mit <code>charAt(0)</code> holst du den ersten Buchstaben. Hänge jedes Ergebnis an <code>klartext</code> an. Gib am Ende <code>klartext</code> zurück.</p>
+      </section>
+
+      <section id="java" class="chapter" aria-labelledby="java-titel">
+        <header class="chapter-title"><h2 id="java-titel">Startcode</h2></header>
+        <p class="intro">Speichere den Startcode als <code>Funkspruch.java</code>. Löse Teil 1 und teste ihn. Löse dann Teil 2. Gib zum Testen <code>XQUOML</code> und <code>EIS</code> ein. Die Ausgabe soll <code>TICKET</code> sein.</p>
+        <details class="quick-test">
+          <summary>Methode aus Teil 1 einzeln testen</summary>
+          <p>Setze die Testzeile direkt vor <code>Scanner scanner</code>.</p>
+          <pre class="formula"><code>System.out.println(entschluessleBuchstabe('B', 'D'));</code></pre>
+          <p>Starte das Programm. Die erste Ausgabe soll <code>Y</code> sein. Entferne die Testzeile danach.</p>
+        </details>
+        <div class="code-panel">
+          <div class="code-bar"><strong>Funkspruch.java</strong><div><button id="copy-code" type="button">Code kopieren</button><a href="Funkspruch.java" download>Java-Datei</a></div></div>
+          <pre tabindex="0" aria-label="Java-Startcode"><code id="starter-code">import java.util.Scanner;
+
+public class Funkspruch {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String geheimtext = scanner.nextLine();
+        String codewort = scanner.nextLine();
+
+        System.out.println(entschluessleNachricht(geheimtext, codewort));
+    }
+
+    static char entschluessleBuchstabe(char geheim, char schluessel) {
+        // Teil 1: Ersetze den Platzhalter durch deine Berechnung.
+        return '?';
+    }
+
+    static String entschluessleNachricht(String geheimtext, String codewort) {
+        String klartext = "";
+
+        klartext = klartext
+                + entschluessleBuchstabe(geheimtext.charAt(0), codewort.charAt(0));
+
+        // Teil 2: Ergänze die Aufrufe für die Stellen 1 bis 5.
+        return klartext;
+    }
+}</code></pre>
+        </div>
+        <p class="feedback" id="copy-feedback" role="status"></p>
+      </section>
+
+      <section class="final-task" aria-labelledby="mission">
+        <div>
+          <p class="label">Der echte Funkspruch</p>
+          <h2 id="mission">Was wünscht sich Vigenère?</h2>
+          <p>Starte dein Programm. Gib zuerst den Geheimtext ein. Drücke Enter. Gib das Codewort ein und drücke wieder Enter.</p>
+          <pre class="incoming" aria-label="Geheimtext und Codewort">YCQEFG
+ELF</pre>
+        </div>
+        <div class="answer-card">
+          <form id="answer-form">
+            <label for="answer">Was gibt dein Programm aus?</label>
+            <div class="answer-controls"><input id="answer" type="text" spellcheck="false" autocapitalize="characters" autocomplete="off" maxlength="24" required placeholder="Dein Klartext"><button class="button" type="submit">Prüfen</button></div>
+          </form>
+          <p class="answer-feedback" id="answer-feedback" role="status"></p>
+          <div id="epilogue" hidden>
+            <p>„Ab wann?“, tippt der Weihnachtsmann.</p>
+            <blockquote>„Bin im <span id="wish-word"></span>. In dringenden Fällen bitte an den Weihnachtsmann wenden.“</blockquote>
+            <span>Automatische Antwort</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="shell footer"><a href="../">Alle Java-Aufgaben</a><a href="https://sudo-goofy.github.io/java-beginner/kapitel/05-strings-eingabe.html">Zum Java-Kurs · Kapitel 5</a></footer>
+</body>
+</html>
