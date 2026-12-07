@@ -52,6 +52,8 @@
         <div class="lesson-grid">
           <div class="lesson-text">
             <code class="signature">static char entschluessleBuchstabe(char geheim, char schluessel)</code>
+            <p class="method-io">Die Methode bekommt zwei Buchstaben als <code>char</code>. Einer kommt aus dem Geheimtext, einer aus dem Codewort. Sie gibt den entschlüsselten Buchstaben als <code>char</code> zurück.</p>
+            <p><code>entschluessleBuchstabe('B', 'D')</code> ergibt <code>'Y'</code>.</p>
             <ol>
               <li><strong>Wandle beide Buchstaben in Zahlen um.</strong> A ist 0, B ist 1 und Z ist 25. Mit <code>geheim - 'A'</code> bekommst du <code>geheimPosition</code>. Rechne <code>schluesselPosition</code> genauso aus.</li>
               <li><strong>Zieh die Schlüsselposition ab.</strong> Addiere 26, damit die Zahl mindestens 0 ist. <code>% 26</code> gibt den Rest bei der Teilung durch 26. Der Rest liegt zwischen 0 und 25.</li>
@@ -78,9 +80,14 @@
 
       <section id="nachricht" class="chapter" aria-labelledby="ganzer-wunsch">
         <header class="chapter-title"><span class="tab">Teil 2</span><h2 id="ganzer-wunsch">Der ganze Wunsch</h2></header>
+        <p class="intro method-io"><code>entschluessleNachricht</code> bekommt den Geheimtext und das Codewort als <code>String</code>-Werte. Sie gibt den ganzen Klartext als <code>String</code> zurück.</p>
         <p class="intro">Der Geheimtext hat <strong>sechs</strong> Buchstaben. Das Codewort hat <strong>drei</strong>. Erlaubt sind Großbuchstaben von A bis Z. Nach dem dritten Buchstaben fängst du im Codewort wieder bei Index 0 an.</p>
         <div class="sequence">
-          <div class="sequence-head"><h3>Beispiel mit XQUOML und EIS</h3><p>Wähle eine Stelle. Darunter siehst du den Java-Aufruf.</p></div>
+          <div class="sequence-head">
+            <h3>Beispiel</h3>
+            <p><code>entschluessleNachricht("XQUOML", "EIS")</code> ergibt <code>"TICKET"</code>.</p>
+            <p>Wähle eine Stelle. Darunter siehst du den passenden Aufruf aus Teil 1.</p>
+          </div>
           <div class="table-wrap">
             <table class="sequence-table">
               <tbody>

@@ -67,6 +67,7 @@ nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset
 .tab { display: inline-block; font: 750 .88rem/1.2 var(--mono); border: 1px solid var(--ink); padding: .38rem .55rem; }
 .lesson-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
 .lesson-text .signature { display: block; overflow-wrap: anywhere; line-height: 1.5; padding: .7rem; border: 1px solid var(--line); }
+.method-io { margin-block: .65rem; }
 .lesson-text ol { margin: 1.25rem 0; padding-left: 1.55rem; }
 .lesson-text li { padding-left: .35rem; margin-block: .7rem; }
 .lesson-text li::marker { font: 700 1rem var(--mono); }
