@@ -1,3 +1,6 @@
+const alphabetHint = document.querySelector('#alphabet-hint');
+document.querySelector('#show-alphabet-hint').addEventListener('click', () => alphabetHint.showModal());
+
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const secret = document.querySelector('#secret');
 const key = document.querySelector('#key');

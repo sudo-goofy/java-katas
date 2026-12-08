@@ -65,6 +65,23 @@ nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset
 .lesson-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
 .lesson-text .signature { display: block; overflow-wrap: anywhere; line-height: 1.5; padding: .7rem; border: 1px solid var(--line); }
 .method-io { margin-block: .65rem; }
+.hint-link { color: var(--ink); font-weight: 720; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+button.hint-link { text-align: left; background: transparent; border: 0; padding: .3rem 0; }
+.lesson-text > .hint-link { margin-top: .55rem; }
+.hint-dialog { width: min(34rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); overflow: auto; margin: auto; padding: clamp(1rem, 3vw, 1.7rem); border: 1px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); background: var(--paper); color: var(--ink); }
+.hint-dialog::backdrop { background: rgb(23 23 20 / 72%); }
+.hint-dialog form { display: flex; justify-content: flex-end; margin-bottom: .65rem; }
+.hint-dialog h3 { font-size: clamp(1.75rem, 5vw, 2.45rem); margin-bottom: .65rem; }
+.hint-dialog .alphabet-walk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; padding: 0; margin: 1rem 0; list-style: none; }
+.hint-dialog .alphabet-walk li { display: grid; gap: .15rem; text-align: center; padding: .35rem .1rem; margin: 0; border: 1px solid var(--ink); }
+.alphabet-walk li:last-child { background: var(--accent); }
+.alphabet-walk span, .alphabet-walk small { font-size: .82rem; }
+.alphabet-walk strong { font: 800 1.55rem/1.2 var(--mono); }
+.hint-details { max-width: 68ch; margin-top: .65rem; }
+.hint-content { margin: .45rem 0 0; border-left: 4px solid var(--accent); background: var(--wash); padding: .65rem .85rem; }
+.hint-content ol { margin: 0 0 .45rem; padding-left: 1.35rem; }
+.hint-content li + li { margin-top: .3rem; }
+@media print { .hint-link, .hint-details, .hint-dialog { display: none; } }
 .lesson-text ol { margin: 1.25rem 0; padding-left: 1.55rem; }
 .lesson-text li { padding-left: .35rem; margin-block: .7rem; }
 .lesson-text li::marker { font: 700 1rem var(--mono); }
