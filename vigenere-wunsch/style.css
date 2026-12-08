@@ -68,15 +68,28 @@ nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset
 .hint-link { color: var(--ink); font-weight: 720; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 button.hint-link { text-align: left; background: transparent; border: 0; padding: .3rem 0; }
 .lesson-text > .hint-link { margin-top: .55rem; }
-.hint-dialog { width: min(34rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); overflow: auto; margin: auto; padding: clamp(1rem, 3vw, 1.7rem); border: 1px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); background: var(--paper); color: var(--ink); }
+.hint-dialog { width: min(41rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); overflow: auto; margin: auto; padding: clamp(1rem, 3vw, 1.7rem); border: 1px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); background: var(--paper); color: var(--ink); }
 .hint-dialog::backdrop { background: rgb(23 23 20 / 72%); }
 .hint-dialog form { display: flex; justify-content: flex-end; margin-bottom: .65rem; }
 .hint-dialog h3 { font-size: clamp(1.75rem, 5vw, 2.45rem); margin-bottom: .65rem; }
-.hint-dialog .alphabet-walk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; padding: 0; margin: 1rem 0; list-style: none; }
-.hint-dialog .alphabet-walk li { display: grid; gap: .15rem; text-align: center; padding: .35rem .1rem; margin: 0; border: 1px solid var(--ink); }
-.alphabet-walk li:last-child { background: var(--accent); }
-.alphabet-walk span, .alphabet-walk small { font-size: .82rem; }
-.alphabet-walk strong { font: 800 1.55rem/1.2 var(--mono); }
+.hint-examples, .hint-controls { display: flex; flex-wrap: wrap; gap: .45rem; }
+.hint-dialog :is(.hint-examples, .hint-controls) button { color: var(--ink); background: var(--paper); border: 1px solid var(--ink); padding: .35rem .65rem; font-weight: 720; }
+.hint-dialog button[aria-pressed="true"], .hint-dialog #hint-next:enabled { background: var(--accent); }
+.hint-dialog button:disabled { opacity: .46; cursor: default; }
+.hint-alphabet-label { margin-top: .8rem; font-weight: 700; }
+.hint-dialog .hint-alphabet { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: .16rem; padding: 0; margin: .35rem 0 .85rem; list-style: none; }
+.hint-dialog .hint-alphabet li { display: grid; text-align: center; padding: .18rem 0; margin: 0; border: 1px solid var(--line); font: 700 clamp(.69rem, 3vw, 1rem)/1.2 var(--mono); transition: background-color .24s; }
+.hint-alphabet small { font-size: .79em; }
+.hint-alphabet .hint-shift { box-shadow: inset 0 0 0 1px var(--ink); }
+.hint-alphabet .hint-current { background: var(--accent); border-color: var(--ink); }
+.hint-steps { border-left: 4px solid var(--accent); padding: .5rem .7rem; background: var(--wash); }
+.hint-steps h4 { margin: 0; font-size: 1rem; }
+#hint-equation { font: 750 clamp(.86rem, 3vw, 1.15rem)/1.5 var(--mono); margin-block: .2rem; }
+.hint-controls { margin-top: .8rem; }
+.key-repeat { display: flex; gap: .35rem; margin-bottom: .45rem; font: 800 1rem var(--mono); }
+.key-repeat span { border: 1px solid var(--line); padding: .25rem .4rem; }
+.key-repeat mark { background: var(--accent); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .hint-dialog .hint-alphabet li { transition: none; } }
 .hint-details { max-width: 68ch; margin-top: .65rem; }
 .hint-content { margin: .45rem 0 0; border-left: 4px solid var(--accent); background: var(--wash); padding: .65rem .85rem; }
 .hint-content ol { margin: 0 0 .45rem; padding-left: 1.35rem; }
